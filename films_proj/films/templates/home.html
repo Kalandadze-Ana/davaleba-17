@@ -1,0 +1,341 @@
+{% extends "base.html" %}
+
+{% block title %}CineVault | Movies{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <section class="hero">
+        <span class="hero-label">YOUR PERSONAL MOVIE COLLECTION</span>
+
+        <h1>Discover your next <span>favorite</span> movie.</h1>
+
+        <p>
+            Explore movies, discover great directors, and find
+            your next cinematic experience.
+        </p>
+
+        <div class="hero-stats">
+            <div class="stat">
+                <strong>{{ total }}</strong>
+                <span>Movies in collection</span>
+            </div>
+
+            <div class="stat">
+                <strong>10</strong>
+                <span>Movie collections</span>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 1. Movies by price -->
+
+    <section class="section" id="movies">
+        <div class="section-heading">
+            <div>
+                <h2><span class="section-number">01</span>Movies by price</h2>
+                <p>All movies sorted from cheapest to most expensive.</p>
+            </div>
+        </div>
+
+        <div class="movie-grid">
+            {% for movie in movies_by_price %}
+                <div class="movie-card">
+                    <div class="card-top">
+                        <div>
+                            <h3>{{ movie.title }}</h3>
+                            <p class="director">{{ movie.director }}</p>
+                        </div>
+                        <span class="rating">★ {{ movie.rating }}</span>
+                    </div>
+
+                    <span class="genre">{{ movie.genre }}</span>
+
+                    <div class="card-bottom">
+                        <span class="card-info">{{ movie.duration }} min</span>
+                        <span class="price">{{ movie.price }} ₾</span>
+                    </div>
+                </div>
+            {% empty %}
+                <p class="empty-message">No movies available.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+
+    <!-- 2. Five cheapest movies -->
+
+    <section class="section">
+        <div class="section-heading">
+            <div>
+                <h2><span class="section-number">02</span>Top 5 cheapest</h2>
+                <p>The five most affordable movies.</p>
+            </div>
+        </div>
+
+        <div class="movie-grid">
+            {% for movie in cheapest_five %}
+                <div class="movie-card">
+                    <div class="card-top">
+                        <div>
+                            <h3>{{ movie.title }}</h3>
+                            <p class="director">{{ movie.director }}</p>
+                        </div>
+                        <span class="rating">★ {{ movie.rating }}</span>
+                    </div>
+
+                    <span class="genre">{{ movie.genre }}</span>
+
+                    <div class="card-bottom">
+                        <span class="card-info">{{ movie.duration }} min</span>
+                        <span class="price">{{ movie.price }} ₾</span>
+                    </div>
+                </div>
+            {% empty %}
+                <p class="empty-message">No movies available.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+
+    <!-- 3. High rated and long movies -->
+
+    <section class="section">
+        <div class="section-heading">
+            <div>
+                <h2><span class="section-number">03</span>Highly rated & long</h2>
+                <p>Movies rated above 8 and longer than 120 minutes.</p>
+            </div>
+        </div>
+
+        <div class="movie-grid">
+            {% for movie in long_high_rated %}
+                <div class="movie-card">
+                    <div class="card-top">
+                        <div>
+                            <h3>{{ movie.title }}</h3>
+                            <p class="director">{{ movie.director }}</p>
+                        </div>
+                        <span class="rating">★ {{ movie.rating }}</span>
+                    </div>
+
+                    <span class="genre">{{ movie.genre }}</span>
+
+                    <div class="card-bottom">
+                        <span class="card-info">{{ movie.duration }} min</span>
+                        <span class="price">{{ movie.price }} ₾</span>
+                    </div>
+                </div>
+            {% empty %}
+                <p class="empty-message">No movies found.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+
+    <!-- 4. Titles and directors -->
+
+    <section class="section">
+        <div class="section-heading">
+            <div>
+                <h2><span class="section-number">04</span>Titles & directors</h2>
+                <p>A collection of movie titles and their directors.</p>
+            </div>
+        </div>
+
+        <div class="movie-grid">
+            {% for movie in titles_directors %}
+                <div class="movie-card">
+                    <div class="card-top">
+                        <div>
+                            <h3>{{ movie.title }}</h3>
+                            <p class="director">{{ movie.director }}</p>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <p class="empty-message">No movies found.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+
+    <!-- 5. Price range -->
+
+    <section class="section">
+        <div class="section-heading">
+            <div>
+                <h2><span class="section-number">05</span>Movies from 20 to 80 ₾</h2>
+                <p>Movies within the selected ticket price range.</p>
+            </div>
+        </div>
+
+        <div class="movie-grid">
+            {% for movie in price_range_movies %}
+                <div class="movie-card">
+                    <div class="card-top">
+                        <div>
+                            <h3>{{ movie.title }}</h3>
+                            <p class="director">{{ movie.director }}</p>
+                        </div>
+                        <span class="rating">★ {{ movie.rating }}</span>
+                    </div>
+
+                    <span class="genre">{{ movie.genre }}</span>
+
+                    <div class="card-bottom">
+                        <span class="card-info">{{ movie.duration }} min</span>
+                        <span class="price">{{ movie.price }} ₾</span>
+                    </div>
+                </div>
+            {% empty %}
+                <p class="empty-message">No movies found.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+
+    <!-- 6. Titles starting with S or The -->
+
+    <section class="section">
+        <div class="section-heading">
+            <div>
+                <h2><span class="section-number">06</span>S & The collection</h2>
+                <p>Movies whose titles start with S or The.</p>
+            </div>
+        </div>
+
+        <div class="movie-grid">
+            {% for movie in title_starts %}
+                <div class="movie-card">
+                    <div class="card-top">
+                        <div>
+                            <h3>{{ movie.title }}</h3>
+                            <p class="director">{{ movie.director }}</p>
+                        </div>
+                        <span class="rating">★ {{ movie.rating }}</span>
+                    </div>
+
+                    <span class="genre">{{ movie.genre }}</span>
+
+                    <div class="card-bottom">
+                        <span class="card-info">{{ movie.duration }} min</span>
+                        <span class="price">{{ movie.price }} ₾</span>
+                    </div>
+                </div>
+            {% empty %}
+                <p class="empty-message">No movies found.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+
+    <!-- 7. Long or cheap movies -->
+
+    <section class="section">
+        <div class="section-heading">
+            <div>
+                <h2><span class="section-number">07</span>Long or affordable</h2>
+                <p>Movies longer than 150 minutes or cheaper than 30 ₾.</p>
+            </div>
+        </div>
+
+        <div class="movie-grid">
+            {% for movie in long_or_cheap %}
+                <div class="movie-card">
+                    <div class="card-top">
+                        <div>
+                            <h3>{{ movie.title }}</h3>
+                            <p class="director">{{ movie.director }}</p>
+                        </div>
+                        <span class="rating">★ {{ movie.rating }}</span>
+                    </div>
+
+                    <span class="genre">{{ movie.genre }}</span>
+
+                    <div class="card-bottom">
+                        <span class="card-info">{{ movie.duration }} min</span>
+                        <span class="price">{{ movie.price }} ₾</span>
+                    </div>
+                </div>
+            {% empty %}
+                <p class="empty-message">No movies found.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+
+    <!-- 8. Fantasy or Nolan movies -->
+
+    <section class="section">
+        <div class="section-heading">
+            <div>
+                <h2><span class="section-number">08</span>Fantasy & Nolan</h2>
+                <p>Fantasy movies rated above 8 or movies directed by Christopher Nolan.</p>
+            </div>
+        </div>
+
+        <div class="movie-grid">
+            {% for movie in fantasy_or_nolan %}
+                <div class="movie-card">
+                    <div class="card-top">
+                        <div>
+                            <h3>{{ movie.title }}</h3>
+                            <p class="director">{{ movie.director }}</p>
+                        </div>
+                        <span class="rating">★ {{ movie.rating }}</span>
+                    </div>
+
+                    <span class="genre">{{ movie.genre }}</span>
+
+                    <div class="card-bottom">
+                        <span class="card-info">{{ movie.duration }} min</span>
+                        <span class="price">{{ movie.price }} ₾</span>
+                    </div>
+                </div>
+            {% empty %}
+                <p class="empty-message">No movies found.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+
+    <!-- 9. Rating above price -->
+
+    <section class="section">
+        <div class="section-heading">
+            <div>
+                <h2><span class="section-number">09</span>Rating above price</h2>
+                <p>Movies whose rating is greater than their ticket price.</p>
+            </div>
+        </div>
+
+        <div class="movie-grid">
+            {% for movie in rating_above_price %}
+                <div class="movie-card">
+                    <div class="card-top">
+                        <div>
+                            <h3>{{ movie.title }}</h3>
+                            <p class="director">{{ movie.director }}</p>
+                        </div>
+                        <span class="rating">★ {{ movie.rating }}</span>
+                    </div>
+
+                    <span class="genre">{{ movie.genre }}</span>
+
+                    <div class="card-bottom">
+                        <span class="card-info">{{ movie.duration }} min</span>
+                        <span class="price">{{ movie.price }} ₾</span>
+                    </div>
+                </div>
+            {% empty %}
+                <p class="empty-message">No movies found.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}
